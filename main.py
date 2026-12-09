@@ -21,6 +21,14 @@ SENTENCE = (
 
 
 def main() -> None:
+    # Gate in competition.yaml: UTF-8, 1-240 characters, not only whitespace,
+    # exactly one sentence.
+    assert 1 <= len(SENTENCE) <= 240, f"entry is {len(SENTENCE)} characters"
+    assert SENTENCE.strip(), "entry must not be only whitespace"
+    assert "\n" not in SENTENCE, "entry must be a single line"
+    assert SENTENCE.count(".") == 1 and SENTENCE.endswith("."), (
+        "entry must be exactly one sentence"
+    )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(SENTENCE)
